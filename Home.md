@@ -22,5 +22,10 @@ https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/security
 See them in repository
 <img alt="image" src="https://github.com/user-attachments/assets/c2b3b301-cc7f-40ad-b911-e51510ee54fc" />
 
+### Custom Security Agent
+
+<img alt="image" src="https://github.com/user-attachments/assets/409eca64-1a3d-472e-b162-f04c22a5fbf1" />
+
+
 
 
