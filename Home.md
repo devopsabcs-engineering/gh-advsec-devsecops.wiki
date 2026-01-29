@@ -47,6 +47,7 @@ The agent will respond according to its instructions, focusing on security conce
 
 <img alt="image" src="https://github.com/user-attachments/assets/f7262d84-8524-4402-8469-fe1c56815a38" />
 
+<img alt="image" src="https://github.com/user-attachments/assets/6acca8ce-7350-4842-a00a-9069d4043b28" />
 
 
 
