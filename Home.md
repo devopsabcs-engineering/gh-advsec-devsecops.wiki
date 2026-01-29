@@ -33,6 +33,17 @@ with workflow
 
 <img alt="image" src="https://github.com/user-attachments/assets/719ba49c-8671-4b06-988a-a48ef8fc4420" />
 
+### Security Reviewer in VS Code
+
+Interacting with Your Agent
+With your security reviewer agent active, you can ask questions like:
+
+“Review this authentication function for security issues”
+“Check this API endpoint for vulnerabilities”
+“Is this password hashing implementation secure?”
+“Scan this file for OWASP Top 10 vulnerabilities”
+The agent will respond according to its instructions, focusing on security concerns.
+
 
 
 
