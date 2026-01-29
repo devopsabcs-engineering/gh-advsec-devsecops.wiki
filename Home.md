@@ -38,11 +38,15 @@ with workflow
 Interacting with Your Agent
 With your security reviewer agent active, you can ask questions like:
 
-“Review this authentication function for security issues”
-“Check this API endpoint for vulnerabilities”
-“Is this password hashing implementation secure?”
-“Scan this file for OWASP Top 10 vulnerabilities”
+- “Review this authentication function for security issues”
+- “Check this API endpoint for vulnerabilities”
+- “Is this password hashing implementation secure?”
+- “Scan this file for OWASP Top 10 vulnerabilities”
+
 The agent will respond according to its instructions, focusing on security concerns.
+
+<img alt="image" src="https://github.com/user-attachments/assets/f7262d84-8524-4402-8469-fe1c56815a38" />
+
 
 
 
