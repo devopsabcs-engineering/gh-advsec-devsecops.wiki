@@ -3,6 +3,8 @@
 ## Key References
 
 - https://github.com/microsoft/hve-core
+- https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/prepare-for-custom-agents
+- https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-custom-agents
 
 ## Security Plan Creator Custom Agent
 
