@@ -15,7 +15,7 @@
 
 <img alt="image" src="https://github.com/user-attachments/assets/99daabea-4de8-490f-9329-bc1936410180" />
 
-### Phase 5: Sample Outputs
+### Phase 5: Sample Security Plan Outputs
 
 non-deterministic:
 https://github.com/devopsabcs-engineering/hve-core/blob/main/security-plan-outputs/security-plan-sample-web-app.md
