@@ -17,8 +17,12 @@
 
 ### Phase 5: Sample Outputs
 
+non-deterministic:
 https://github.com/devopsabcs-engineering/hve-core/blob/main/security-plan-outputs/security-plan-sample-web-app.md
 https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/security-plan-outputs/security-plan-sample-web-app.md
+
+can be for multiple apps:
+https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/security-plan-outputs/security-plan-gh-aspnet-webapp.md
 
 ## Custom Agents
 
