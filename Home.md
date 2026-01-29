@@ -5,6 +5,7 @@
 - https://github.com/microsoft/hve-core
 - https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/prepare-for-custom-agents
 - https://docs.github.com/en/copilot/concepts/agents/coding-agent/about-custom-agents
+- https://dxrf.com/blog/2025/11/20/build-your-own-github-copilot-agent/
 
 ## Security Plan Creator Custom Agent
 
