@@ -17,4 +17,10 @@
 https://github.com/devopsabcs-engineering/hve-core/blob/main/security-plan-outputs/security-plan-sample-web-app.md
 https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/security-plan-outputs/security-plan-sample-web-app.md
 
+## Custom Agents
+
+See them in repository
+<img alt="image" src="https://github.com/user-attachments/assets/c2b3b301-cc7f-40ad-b911-e51510ee54fc" />
+
+
 
