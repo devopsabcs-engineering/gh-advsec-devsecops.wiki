@@ -53,6 +53,11 @@ The agent will respond according to its instructions, focusing on security conce
 
 <img alt="image" src="https://github.com/user-attachments/assets/6acca8ce-7350-4842-a00a-9069d4043b28" />
 
+#### Example: Scan this file for OWASP Top 10 vulnerabilities
+
+<img alt="image" src="https://github.com/user-attachments/assets/c88caed9-a5ce-474e-95d9-4666fea58c86" />
+
+
 
 
 
