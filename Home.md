@@ -132,34 +132,224 @@ The screenshot below shows the agent's comprehensive OWASP Top 10 scan results, 
 
 ### Pipeline Security Agent
 
+The **Pipeline Security Agent** is a specialized custom agent designed to analyze and harden CI/CD pipelines, GitHub Actions workflows, and deployment configurations. This agent focuses on identifying security misconfigurations, secrets exposure risks, supply chain vulnerabilities, and privilege escalation paths within your automation pipelines.
+
+#### Why Pipeline Security Matters
+
+CI/CD pipelines are prime targets for attackers because they:
+
+- Often have elevated permissions to deploy code and access secrets
+- May contain hardcoded credentials or insecure secret handling
+- Can be exploited for supply chain attacks through compromised dependencies
+- Execute arbitrary code that could be manipulated through pull request poisoning
+
+The Pipeline Security Agent helps you identify and remediate these risks before they become production vulnerabilities.
+
+#### Agent Capabilities
+
+The Pipeline Security Agent can analyze:
+
+- **GitHub Actions workflows** (`.github/workflows/*.yml`)
+- **Azure DevOps pipelines** (`azure-pipelines.yml`)
+- **Jenkins pipelines** (`Jenkinsfile`)
+- **GitLab CI configurations** (`.gitlab-ci.yml`)
+- **Docker build configurations** (`Dockerfile`, `docker-compose.yml`)
+- **Terraform and Bicep deployment scripts**
+
+#### Sample Prompts for Pipeline Security Agent
+
+**Workflow Hardening:**
+
 - "Help me harden this workflow"
+- "Review this GitHub Actions workflow for security issues"
+- "What permissions should I remove from this workflow?"
+- "Is this workflow vulnerable to script injection attacks?"
 
-<img alt="image" src="https://github.com/user-attachments/assets/c175db31-e329-4a44-a407-374ed75de9e4" />
+**Secrets Management:**
 
-#### Monitor Azure Portal
+- "Check this pipeline for secrets exposure risks"
+- "Are my secrets being handled securely in this workflow?"
+- "Review how environment variables are used in this pipeline"
+- "Is it safe to use this secret in a pull_request trigger?"
 
-Note 3 windows container creating when each new node is added, therefore can only fit 3 agents in a single windows note for given SKU
+**Supply Chain Security:**
 
-<img alt="image" src="https://github.com/user-attachments/assets/a6961c02-e57c-4239-959d-058f6c211920" />
+- "Check this workflow for supply chain vulnerabilities"
+- "Are my action dependencies pinned to specific versions?"
+- "Should I be using commit SHAs instead of tags for actions?"
+- "Review my dependency update workflow for security"
 
+**Permissions & Access Control:**
+
+- "What is the minimum permission set needed for this workflow?"
+- "Is `contents: write` permission too broad for this job?"
+- "Review the GITHUB_TOKEN permissions in this workflow"
+- "Should this workflow use a PAT or GITHUB_TOKEN?"
+
+**Pull Request Security:**
+
+- "Is this workflow safe to run on pull_request_target?"
+- "Check for pwn request vulnerabilities in this workflow"
+- "How can I safely checkout PR code in this workflow?"
+- "Review this PR workflow for code injection risks"
+
+**Container & Image Security:**
+
+- "Review this Dockerfile for security best practices"
+- "Is my container image build secure?"
+- "Check for privilege escalation risks in this container setup"
+- "Should I be running as root in this container?"
+
+#### Example: Hardening a GitHub Actions Workflow
+
+When asked to "help me harden this workflow," the Pipeline Security Agent performs a comprehensive review including:
+
+1. **Permission Analysis** - Identifies overly permissive GITHUB_TOKEN scopes
+2. **Action Version Pinning** - Checks if actions are pinned to commit SHAs
+3. **Secret Handling** - Reviews how secrets are accessed and exposed
+4. **Trigger Security** - Evaluates risks from `pull_request_target` and fork workflows
+5. **Script Injection** - Identifies `${{ }}` expressions vulnerable to injection
+6. **Environment Protection** - Checks for proper environment and approval gates
+
+The screenshot below demonstrates the Pipeline Security Agent analyzing a workflow and providing hardening recommendations:
+
+![Pipeline Security Agent analyzing a GitHub Actions workflow and providing security hardening recommendations with specific remediation steps](https://github.com/user-attachments/assets/c175db31-e329-4a44-a407-374ed75de9e4)
+
+#### Common Security Issues Detected
+
+| Issue | Severity | Example |
+| ----- | -------- | ------- |
+| Unpinned action versions | HIGH | `uses: actions/checkout@v4` instead of SHA |
+| Overly permissive permissions | MEDIUM | `permissions: write-all` |
+| Script injection via expressions | CRITICAL | `run: echo "${{ github.event.issue.title }}"` |
+| Secrets in pull_request trigger | HIGH | Accessing secrets on forks |
+| Missing environment protection | MEDIUM | Direct deployment without approvals |
+| Hardcoded credentials | CRITICAL | API keys in workflow files |
+
+---
+
+## Infrastructure Monitoring
+
+### Monitoring Self-Hosted Runners in Azure Portal
+
+When using **self-hosted runners** on Azure (such as Azure Container Apps or Azure Kubernetes Service), monitoring resource utilization helps optimize performance and cost.
+
+#### Container Instance Scaling Behavior
+
+When deploying GitHub Actions self-hosted runners as Windows containers in Azure:
+
+- Each Windows container instance runs a single runner agent
+- Container Apps scale horizontally by adding new instances
+- **Resource consideration**: Windows containers have higher resource requirements than Linux containers
+- For the given SKU configuration, approximately **3 runner agents** fit per Windows node due to memory and CPU constraints
+
+> **Tip:** Monitor the Azure Portal to understand scaling patterns and right-size your runner infrastructure based on actual workload demands.
+
+The screenshot below shows the Azure Portal monitoring view for container instances, displaying the scaling behavior when new workflow jobs are queued:
+
+![Azure Portal showing container instance monitoring with three Windows containers per node, demonstrating horizontal scaling behavior for self-hosted runners](https://github.com/user-attachments/assets/a6961c02-e57c-4239-959d-058f6c211920)
+
+#### Key Metrics to Monitor
+
+| Metric | Why It Matters |
+| ------ | -------------- |
+| **CPU Utilization** | High CPU may indicate need for larger SKU or more instances |
+| **Memory Usage** | Windows containers require more memory; monitor for OOM issues |
+| **Instance Count** | Track scaling to correlate with workflow queue depth |
+| **Container Restarts** | Frequent restarts may indicate configuration or health issues |
+| **Network I/O** | High network usage during artifact upload/download phases |
 
 ---
 
 ## Getting Started
 
-To create your own custom agents:
+To create your own custom agents, follow these steps:
 
-1. **Create the directory structure**: `mkdir -p .github/agents`
-2. **Create your agent file**: `touch .github/agents/YourAgent.agent.md`
-3. **Define configuration** in YAML frontmatter (name, description, tools, applyTo)
-4. **Write instructions** in markdown (role, responsibilities, communication style)
+### Prerequisites
+
+- **VS Code** with the GitHub Copilot extension installed
+- **GitHub Copilot** subscription (Individual, Business, or Enterprise)
+- A **GitHub repository** where you have write access
+- Custom agents feature enabled for your organization (see [Prepare for Custom Agents](https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/prepare-for-custom-agents))
+
+### Step-by-Step Setup
+
+1. **Create the directory structure**
+
+   ```bash
+   mkdir -p .github/agents
+   ```
+
+2. **Create your agent file**
+
+   ```bash
+   touch .github/agents/security-reviewer.agent.md
+   ```
+
+3. **Define configuration** in YAML frontmatter
+
+   ```yaml
+   ---
+   name: security-reviewer
+   description: Reviews code for security vulnerabilities and provides remediation guidance
+   version: 1.0.0
+   applyTo:
+     - "**/*.cs"
+     - "**/*.js"
+     - "**/*.py"
+   tools:
+     - read_file
+     - search_files
+     - list_directory
+   ---
+   ```
+
+4. **Write instructions** in markdown
+
+   ```markdown
+   ## Role
+   You are a security-focused code reviewer specializing in identifying vulnerabilities.
+
+   ## Responsibilities
+   - Scan code for OWASP Top 10 vulnerabilities
+   - Identify insecure coding patterns
+   - Provide actionable remediation with code examples
+
+   ## Response Format
+   Always include severity (CRITICAL/HIGH/MEDIUM/LOW) and specific fix recommendations.
+   ```
+
 5. **Commit and push** to your repository
+
+   ```bash
+   git add .github/agents/
+   git commit -m "Add security reviewer custom agent"
+   git push
+   ```
+
 6. **Restart VS Code** to load the new agent
+
 7. **Select your agent** in Copilot Chat and start interacting
+
+### Troubleshooting
+
+| Issue | Solution |
+| ----- | -------- |
+| Agent not appearing in picker | Restart VS Code; ensure file is in `.github/agents/` |
+| Agent ignoring instructions | Check YAML frontmatter syntax; validate markdown formatting |
+| Tools not working | Verify tools are listed in frontmatter; check organization permissions |
+| Slow responses | Reduce instruction complexity; limit applyTo patterns |
 
 For detailed guidance, see the [Build Your Own GitHub Copilot Agent](https://dxrf.com/blog/2025/11/20/build-your-own-github-copilot-agent/) tutorial.
 
+---
 
+## Additional Resources
 
-
+| Resource | Description |
+| -------- | ----------- |
+| [GitHub Advanced Security Documentation](https://docs.github.com/en/get-started/learning-about-github/about-github-advanced-security) | Official docs for code scanning, secret scanning, and Dependabot |
+| [OWASP Top 10](https://owasp.org/Top10/) | Industry-standard list of critical web application security risks |
+| [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | Security configuration best practices for various platforms |
+| [STRIDE Threat Modeling](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) | Microsoft's threat categorization methodology used by Security Plan Creator |
 
