@@ -21,7 +21,7 @@ The screenshot below shows the Security Plan Creator agent in action within GitH
 
 ![Security Plan Creator Agent in GitHub Copilot Chat - showing the agent analyzing infrastructure code and generating security recommendations](https://github.com/user-attachments/assets/486bba8f-068d-4984-90e5-007e8c0186bf)
 
-### Phase 3: Threat Assessment
+### Threat Assessment Phase
 
 During the **Threat Assessment** phase, the Security Plan Creator agent performs a comprehensive analysis of potential security threats using the STRIDE methodology (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege). The agent evaluates each identified threat against the specific infrastructure components and assigns risk levels based on likelihood and impact.
 
@@ -29,7 +29,7 @@ The screenshot below demonstrates the agent generating threat assessments, categ
 
 ![Threat Assessment Phase - showing the agent evaluating threats using STRIDE methodology and generating risk matrices](https://github.com/user-attachments/assets/99daabea-4de8-490f-9329-bc1936410180)
 
-### Phase 5: Sample Security Plan Outputs
+### Sample Security Plan Outputs
 
 The Security Plan Creator generates detailed markdown documents containing:
 
@@ -61,9 +61,13 @@ The screenshot below shows the repository structure with custom agents visible i
 
 ![Repository structure showing .github/agents folder with custom agent definition files](https://github.com/user-attachments/assets/c2b3b301-cc7f-40ad-b911-e51510ee54fc)
 
-### Custom Security Agent
+### Security Reviewer Agent
 
-The **Custom Security Agent** is a specialized agent configured to perform security-focused code reviews. The agent file includes:
+The **Security Reviewer Agent** is a specialized custom agent configured to perform security-focused code reviews. This agent scans code for vulnerabilities, identifies insecure patterns, and provides remediation guidance with severity ratings.
+
+#### Agent Configuration
+
+The agent file includes:
 
 - **Name**: Unique identifier (e.g., `security-reviewer`)
 - **Description**: Purpose displayed in the agent picker
@@ -75,7 +79,7 @@ The screenshot below displays the contents of a security agent definition file, 
 
 ![Security Agent definition file showing YAML frontmatter with name, description, version, applyTo patterns, and tools configuration](https://github.com/user-attachments/assets/409eca64-1a3d-472e-b162-f04c22a5fbf1)
 
-#### Agent Workflow Integration
+#### Workflow Integration
 
 Custom agents can be integrated with GitHub Actions workflows to provide automated security checks on pull requests. This enables shift-left security practices where vulnerabilities are identified early in the development lifecycle.
 
@@ -83,7 +87,7 @@ The screenshot below shows a GitHub Actions workflow that leverages the security
 
 ![GitHub Actions workflow YAML demonstrating integration with security agent for automated PR security checks](https://github.com/user-attachments/assets/719ba49c-8671-4b06-988a-a48ef8fc4420)
 
-### Security Reviewer in VS Code
+### Using Custom Agents in VS Code
 
 Once configured, custom agents become available in **VS Code** through the GitHub Copilot Chat interface. To activate an agent:
 
@@ -92,7 +96,7 @@ Once configured, custom agents become available in **VS Code** through the GitHu
 3. Select your custom agent from the dropdown list
 4. Start asking security-focused questions
 
-#### Interacting with Your Agent
+#### Sample Prompts for Security Reviewer
 
 With your security reviewer agent active, you can ask questions like:
 
@@ -111,7 +115,7 @@ The following screenshot demonstrates the agent providing detailed security feed
 
 ![Security reviewer agent providing detailed vulnerability analysis with severity levels and remediation suggestions](https://github.com/user-attachments/assets/6acca8ce-7350-4842-a00a-9069d4043b28)
 
-#### Example: Scan this file for OWASP Top 10 vulnerabilities
+#### Example: OWASP Top 10 Vulnerability Scan
 
 When asked to scan for **OWASP Top 10** vulnerabilities, the security reviewer agent performs a systematic review covering:
 
@@ -228,6 +232,37 @@ The screenshot below demonstrates the Pipeline Security Agent analyzing a workfl
 
 ---
 
+## Infrastructure Monitoring
+
+When deploying **self-hosted runners** on Azure infrastructure (such as Azure Container Apps or Azure Kubernetes Service), monitoring resource utilization helps optimize performance and cost efficiency.
+
+### Monitoring Self-Hosted Runners
+
+Key considerations for Windows container-based runners:
+
+- Each Windows container instance runs a single runner agent
+- Container Apps scale horizontally by adding new instances
+- Windows containers have higher resource requirements than Linux containers
+- For typical SKU configurations, approximately **3 runner agents** fit per Windows node due to memory and CPU constraints
+
+> **Tip:** Monitor the Azure Portal to understand scaling patterns and right-size your runner infrastructure based on actual workload demands.
+
+The screenshot below shows the Azure Portal monitoring view for container instances, displaying the scaling behavior when new workflow jobs are queued:
+
+![Azure Portal showing container instance monitoring with three Windows containers per node, demonstrating horizontal scaling behavior for self-hosted runners](https://github.com/user-attachments/assets/a6961c02-e57c-4239-959d-058f6c211920)
+
+### Key Metrics to Monitor
+
+| Metric | Why It Matters |
+| ------ | -------------- |
+| **CPU Utilization** | High CPU may indicate need for larger SKU or more instances |
+| **Memory Usage** | Windows containers require more memory; monitor for OOM issues |
+| **Instance Count** | Track scaling to correlate with workflow queue depth |
+| **Container Restarts** | Frequent restarts may indicate configuration or health issues |
+| **Network I/O** | High network usage during artifact upload/download phases |
+
+---
+
 ## Getting Started
 
 To create your own custom agents, follow these steps:
@@ -319,4 +354,3 @@ For detailed guidance, see the [Build Your Own GitHub Copilot Agent](https://dxr
 | [OWASP Top 10](https://owasp.org/Top10/) | Industry-standard list of critical web application security risks |
 | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | Security configuration best practices for various platforms |
 | [STRIDE Threat Modeling](https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats) | Microsoft's threat categorization methodology used by Security Plan Creator |
-
