@@ -136,6 +136,12 @@ The screenshot below shows the agent's comprehensive OWASP Top 10 scan results, 
 
 <img alt="image" src="https://github.com/user-attachments/assets/c175db31-e329-4a44-a407-374ed75de9e4" />
 
+#### Monitor Azure Portal
+
+Note 3 windows container creating when each new node is added, therefore can only fit 3 agents in a single windows note for given SKU
+
+<img alt="image" src="https://github.com/user-attachments/assets/a6961c02-e57c-4239-959d-058f6c211920" />
+
 
 ---
 
