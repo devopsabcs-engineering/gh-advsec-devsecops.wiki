@@ -232,37 +232,6 @@ The screenshot below demonstrates the Pipeline Security Agent analyzing a workfl
 
 ---
 
-## Infrastructure Monitoring
-
-When deploying **self-hosted runners** on Azure infrastructure (such as Azure Container Apps or Azure Kubernetes Service), monitoring resource utilization helps optimize performance and cost efficiency.
-
-### Monitoring Self-Hosted Runners
-
-Key considerations for Windows container-based runners:
-
-- Each Windows container instance runs a single runner agent
-- Container Apps scale horizontally by adding new instances
-- Windows containers have higher resource requirements than Linux containers
-- For typical SKU configurations, approximately **3 runner agents** fit per Windows node due to memory and CPU constraints
-
-> **Tip:** Monitor the Azure Portal to understand scaling patterns and right-size your runner infrastructure based on actual workload demands.
-
-The screenshot below shows the Azure Portal monitoring view for container instances, displaying the scaling behavior when new workflow jobs are queued:
-
-![Azure Portal showing container instance monitoring with three Windows containers per node, demonstrating horizontal scaling behavior for self-hosted runners](https://github.com/user-attachments/assets/a6961c02-e57c-4239-959d-058f6c211920)
-
-### Key Metrics to Monitor
-
-| Metric | Why It Matters |
-| ------ | -------------- |
-| **CPU Utilization** | High CPU may indicate need for larger SKU or more instances |
-| **Memory Usage** | Windows containers require more memory; monitor for OOM issues |
-| **Instance Count** | Track scaling to correlate with workflow queue depth |
-| **Container Restarts** | Frequent restarts may indicate configuration or health issues |
-| **Network I/O** | High network usage during artifact upload/download phases |
-
----
-
 ## Getting Started
 
 To create your own custom agents, follow these steps:
