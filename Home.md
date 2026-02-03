@@ -130,6 +130,13 @@ The screenshot below shows the agent's comprehensive OWASP Top 10 scan results, 
 
 ![OWASP Top 10 vulnerability scan results showing categorized findings with severity indicators and remediation code examples](https://github.com/user-attachments/assets/c88caed9-a5ce-474e-95d9-4666fea58c86)
 
+### Pipeline Security Agent
+
+- "Help me harden this workflow"
+
+<img alt="image" src="https://github.com/user-attachments/assets/c175db31-e329-4a44-a407-374ed75de9e4" />
+
+
 ---
 
 ## Getting Started
