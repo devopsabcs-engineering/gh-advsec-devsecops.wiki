@@ -254,6 +254,11 @@ use prompt
 
 got:
 
+<img  alt="image" src="https://github.com/user-attachments/assets/c4992f6a-455d-4c5a-b6db-4d4ae287a7fd" />
+
+listing vulnerable dotnet packages
+
+<img  alt="image" src="https://github.com/user-attachments/assets/280e9fcb-25dd-467e-a168-e64db707f13f" />
 
 
 
