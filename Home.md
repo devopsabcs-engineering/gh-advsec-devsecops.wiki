@@ -270,6 +270,12 @@ then raised PR with these changes
 
 <img  alt="image" src="https://github.com/user-attachments/assets/c959438a-a73e-4ceb-bb83-a414c0a1d7bf" />
 
+#### Immediate Next Steps
+
+rotate secret:
+
+<img  alt="image" src="https://github.com/user-attachments/assets/d19161d0-0ba0-4c75-b516-be36810d9305" />
+
 
 
 ## Getting Started
