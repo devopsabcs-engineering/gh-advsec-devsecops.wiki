@@ -270,6 +270,10 @@ then raised PR with these changes
 
 <img  alt="image" src="https://github.com/user-attachments/assets/c959438a-a73e-4ceb-bb83-a414c0a1d7bf" />
 
+pr can be found here:
+
+https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/31
+
 #### Immediate Next Steps
 
 rotate secret:
