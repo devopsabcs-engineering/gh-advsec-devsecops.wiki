@@ -260,6 +260,9 @@ listing vulnerable dotnet packages
 
 <img  alt="image" src="https://github.com/user-attachments/assets/280e9fcb-25dd-467e-a168-e64db707f13f" />
 
+These were the TODOs:
+
+<img alt="image" src="https://github.com/user-attachments/assets/65ec912f-0dc8-4311-9e3b-0bbf490f4be1" />
 
 
 ## Getting Started
