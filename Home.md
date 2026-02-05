@@ -232,6 +232,18 @@ The screenshot below demonstrates the Pipeline Security Agent analyzing a workfl
 
 ---
 
+### IaC Security Agent
+
+we used prompt:
+
+"secure the main.bicep file"
+
+yieleded PR https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/27
+
+did changes like: 
+
+secure the main.bicep file
+
 ## Getting Started
 
 To create your own custom agents, follow these steps:
