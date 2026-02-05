@@ -61,11 +61,76 @@ The screenshot below shows the repository structure with custom agents visible i
 
 ![Repository structure showing .github/agents folder with custom agent definition files](https://github.com/user-attachments/assets/c2b3b301-cc7f-40ad-b911-e51510ee54fc)
 
+### Repository Custom Agents Overview
+
+The [gh-advsec-devsecops](https://github.com/devopsabcs-engineering/gh-advsec-devsecops) repository contains **5 custom Copilot agents** designed for comprehensive DevSecOps workflows:
+
+| Agent | Source File | Primary Purpose |
+| ----- | ----------- | --------------- |
+| **Security Agent** | [security-agent.md](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/.github/agents/security-agent.md) | Comprehensive security review of ASP.NET Core apps, IaC, and CI/CD |
+| **Security Reviewer Agent** | [security-reviewer-agent.md](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/.github/agents/security-reviewer-agent.md) | Security-focused code review for OWASP Top 10 vulnerabilities |
+| **Pipeline Security Agent** | [pipeline-security-agent.md](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/.github/agents/pipeline-security-agent.md) | GitHub Actions and Azure DevOps pipeline hardening |
+| **IaC Security Agent** | [iac-security-agent.md](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/.github/agents/iac-security-agent.md) | Terraform, Bicep, ARM, Kubernetes, and Helm security scanning |
+| **Supply Chain Security Agent** | [supply-chain-security-agent.md](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/blob/main/.github/agents/supply-chain-security-agent.md) | Secrets detection, dependency hygiene, SBOM, and repository governance |
+
+---
+
+### Security Agent
+
+The **Security Agent** is the most comprehensive custom agent, designed to perform full repository security assessments. It combines application security review (focusing on the ASP.NET Core Razor Pages app at `src/webapp01`), infrastructure-as-code scanning, and CI/CD pipeline security analysis into a unified security report.
+
+#### Core Responsibilities
+
+- Perform comprehensive security review of the entire repository
+- Identify vulnerabilities and misconfigurations across application code, IaC, and pipelines
+- Assess risk based on severity (CRITICAL/HIGH/MEDIUM/LOW)
+- Produce structured security reports with prioritized recommendations
+
+#### Security Scanning Capabilities
+
+| Capability | Focus Areas |
+| ---------- | ----------- |
+| **SAST (Code Analysis)** | Injection risks, XSS, CSRF, broken access control, insecure crypto |
+| **SCA (Dependencies)** | Vulnerable NuGet/npm packages, end-of-life frameworks |
+| **IaC Review** | Overly permissive network rules, weak TLS, overbroad roles |
+| **CI/CD Security** | Excessive permissions, unsafe triggers, unpinned actions |
+
+#### Scope Definition
+
+The Security Agent prioritizes review of:
+
+- `src/webapp01` - ASP.NET Core Razor Pages application
+- `blueprints/`, `infra/`, `terraform/`, `bicep/`, `manifests/` - Infrastructure-as-code
+- `.github/workflows/` - GitHub Actions pipeline security
+- Container configuration (Dockerfiles) where present
+
+#### Sample Prompts for Security Agent
+
+- "Perform a security review of this repository"
+- "Scan src/webapp01 for OWASP Top 10 vulnerabilities"
+- "Review the authentication configuration in this ASP.NET app"
+- "Check for secrets in configuration files"
+- "Analyze the GitHub Actions workflows for security issues"
+- "Generate a security assessment report for this project"
+
+#### Output Structure
+
+The Security Agent produces a structured `security-reports/security-assessment-report.md` containing:
+
+1. **Executive Summary** - Overall posture, counts by severity, top risks and quick wins
+2. **Findings (Prioritized)** - Severity, OWASP/CWE mapping, location, description, recommendation
+3. **App-Specific Review** - AuthN/AuthZ, HTTPS/HSTS, cookies, antiforgery, error handling
+4. **Dependency Review** - Vulnerable packages and recommended upgrades
+5. **IaC & Pipeline Review** - Terraform/Bicep/K8s + GitHub Actions findings
+6. **Action Items** - Prioritized fix list
+
+---
+
 ### Security Reviewer Agent
 
 The **Security Reviewer Agent** is a specialized custom agent configured to perform security-focused code reviews. This agent scans code for vulnerabilities, identifies insecure patterns, and provides remediation guidance with severity ratings.
 
-#### Agent Configuration
+#### Security Reviewer Configuration
 
 The agent file includes:
 
@@ -149,7 +214,7 @@ CI/CD pipelines are prime targets for attackers because they:
 
 The Pipeline Security Agent helps you identify and remediate these risks before they become production vulnerabilities.
 
-#### Agent Capabilities
+#### Pipeline Types Analyzed
 
 The Pipeline Security Agent can analyze:
 
@@ -219,7 +284,7 @@ The screenshot below demonstrates the Pipeline Security Agent analyzing a workfl
 
 ![Pipeline Security Agent analyzing a GitHub Actions workflow and providing security hardening recommendations with specific remediation steps](https://github.com/user-attachments/assets/c175db31-e329-4a44-a407-374ed75de9e4)
 
-#### Common Security Issues Detected
+#### Pipeline Security Issues Detected
 
 | Issue | Severity | Example |
 | ----- | -------- | ------- |
@@ -234,53 +299,242 @@ The screenshot below demonstrates the Pipeline Security Agent analyzing a workfl
 
 ### IaC Security Agent
 
-we used prompt:
+The **IaC Security Agent** is a specialized custom agent designed to scan infrastructure-as-code templates for security misconfigurations and insecure defaults. This agent analyzes Terraform, Bicep, ARM templates, Kubernetes manifests, Helm charts, and Dockerfiles to identify vulnerabilities before they reach production.
 
-"secure the main.bicep file"
+#### Supported IaC Technologies
 
-yieleded PR https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/27
+The IaC Security Agent can analyze:
 
-did changes like: 
+| Technology | File Patterns | Primary Focus |
+| ---------- | ------------- | ------------- |
+| **Terraform** | `*.tf`, `*.tfvars` | State management, provider configs, resource security |
+| **Bicep** | `*.bicep` | Azure resource configurations, RBAC, networking |
+| **ARM Templates** | `*.json` (ARM) | Legacy Azure deployments, parameter validation |
+| **Kubernetes** | `*.yaml`, `*.yml` (K8s) | Pod security, RBAC, network policies |
+| **Helm** | `Chart.yaml`, `values.yaml`, `templates/` | Chart security, default values |
+| **Dockerfile** | `Dockerfile`, `*.dockerfile` | Container hardening, base images |
 
-<img  alt="image" src="https://github.com/user-attachments/assets/735a31f5-cf3a-4cb8-b9aa-477ea66917a8" />
+#### Security Categories
+
+The agent organizes findings into six security domains:
+
+1. **Identity & Access Management (IAM)** - Overly permissive roles, missing managed identity, hardcoded credentials
+2. **Network Security** - Public endpoints, missing private endpoints, permissive NSG rules
+3. **Data Protection & Encryption** - TLS version, encryption at rest, customer-managed keys
+4. **Logging & Monitoring** - Missing diagnostic settings, inadequate retention
+5. **Container & Workload Security** - Privileged containers, missing resource limits, root execution
+6. **Backup & Disaster Recovery** - Missing soft delete, inadequate geo-redundancy
+
+#### Sample Prompts for IaC Security Agent
+
+**Terraform Security:**
+
+- "Scan this Terraform directory for security misconfigurations"
+- "Check if this azurerm_storage_account follows Azure security baselines"
+- "Review IAM role assignments for least privilege violations"
+- "Is this network security group too permissive?"
+
+**Bicep Security:**
+
+- "Secure the main.bicep file"
+- "Analyze this Bicep template for Azure security issues"
+- "Is this Key Vault configuration secure?"
+- "Check network security settings in this Bicep file"
+
+**Kubernetes Security:**
+
+- "Review this Kubernetes deployment for security issues"
+- "Is this pod running as non-root?"
+- "Check for missing security context in this manifest"
+- "Analyze this deployment for privilege escalation risks"
+
+**Compliance Mapping:**
+
+- "Map findings to CIS Azure benchmarks"
+- "What NIST 800-53 controls does this configuration violate?"
+- "Check this infrastructure against Azure Security Benchmark"
+
+#### Example: Securing a Bicep Template
+
+When asked to "secure the main.bicep file," the IaC Security Agent performs a comprehensive review and generates PR-ready fixes. This prompt resulted in [PR #27](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/27) with security hardening changes.
+
+The screenshot below demonstrates the agent identifying insecure configurations in a Bicep template and proposing specific fixes with severity ratings:
+
+![IaC Security Agent analyzing a Bicep file and identifying security misconfigurations including public access settings and missing encryption configurations](https://github.com/user-attachments/assets/735a31f5-cf3a-4cb8-b9aa-477ea66917a8)
+
+#### IaC Security Issues Detected
+
+| Issue | Severity | Example |
+| ----- | -------- | ------- |
+| Public storage account access | CRITICAL | `allowBlobPublicAccess: true` |
+| Missing TLS 1.2 enforcement | HIGH | `min_tls_version = "TLS1_0"` |
+| Overly permissive IAM roles | HIGH | `role_definition_name = "Owner"` |
+| Missing diagnostic settings | MEDIUM | No audit logging configured |
+| Containers running as root | HIGH | `runAsUser: 0` in pod spec |
+| Missing network restrictions | HIGH | `defaultAction: 'Allow'` in network rules |
+
+#### Output Format
+
+The IaC Security Agent produces:
+
+1. **Security Findings Report** - Categorized issues with severity, location, and impact
+2. **Fix Pack (PR-Ready)** - Unified diff format with minimal, targeted changes
+3. **Control Mapping** - Links to CIS, NIST, and Azure Security Benchmark controls
+
+#### IaC Security Reference Standards
+
+- [CIS Azure Foundations Benchmark](https://www.cisecurity.org/benchmark/azure)
+- [Azure Security Benchmark](https://docs.microsoft.com/azure/security/benchmarks/)
+- [NIST 800-53](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
+- [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes)
+
+---
 
 ### Supply Chain Security Agent
 
-use prompt
+The **Supply Chain Security Agent** is a specialized custom agent focused on software supply chain security, including secrets management, dependency hygiene, provenance/SBOM generation, and repository governance. This agent identifies supply chain risks and produces actionable hardening recommendations with PR-ready fixes.
 
-"enforce supply chain for this project"
+#### Why Supply Chain Security Matters
 
-<img alt="image" src="https://github.com/user-attachments/assets/00f5e3f5-c654-4943-9e5c-d92035dcc6cb" />
+Software supply chain attacks have increased dramatically, targeting:
 
-got:
+- **Secrets and credentials** exposed in repositories, configuration files, or Git history
+- **Vulnerable dependencies** with known CVEs that can be exploited
+- **Compromised packages** through typosquatting or maintainer account takeover
+- **Weak repository governance** allowing unauthorized code changes
 
-<img  alt="image" src="https://github.com/user-attachments/assets/c4992f6a-455d-4c5a-b6db-4d4ae287a7fd" />
+The Supply Chain Security Agent helps you identify and remediate these risks proactively.
 
-listing vulnerable dotnet packages
+#### Supply Chain Security Domains
 
-<img  alt="image" src="https://github.com/user-attachments/assets/280e9fcb-25dd-467e-a168-e64db707f13f" />
+| Security Domain | Capabilities |
+| --------------- | ------------ |
+| **Secrets Detection** | API keys, private keys, connection strings, tokens, cloud credentials |
+| **Dependency Security (SCA)** | Vulnerable packages, unpinned versions, deprecated dependencies |
+| **SBOM & Provenance** | SBOM generation guidance, artifact attestation, SLSA alignment |
+| **Repository Governance** | Branch protection, CODEOWNERS, required status checks, security policies |
 
-These were the TODOs:
+#### Supported Dependency Ecosystems
 
-<img alt="image" src="https://github.com/user-attachments/assets/65ec912f-0dc8-4311-9e3b-0bbf490f4be1" />
+| Ecosystem | Manifest Files | Lockfiles |
+| --------- | -------------- | --------- |
+| **npm/Node** | `package.json` | `package-lock.json`, `yarn.lock`, `pnpm-lock.yaml` |
+| **Python** | `requirements.txt`, `pyproject.toml` | `poetry.lock`, `Pipfile.lock` |
+| **.NET** | `*.csproj`, `packages.config` | `packages.lock.json` |
+| **Java** | `pom.xml`, `build.gradle` | `gradle.lockfile` |
+| **Go** | `go.mod` | `go.sum` |
+| **Rust** | `Cargo.toml` | `Cargo.lock` |
 
-created supply chain security report: SUPPLY-CHAIN-SECURITY-REPORT.md
+#### Sample Prompts for Supply Chain Security Agent
 
-then raised PR with these changes
+**Repository Audit:**
 
-<img  alt="image" src="https://github.com/user-attachments/assets/c959438a-a73e-4ceb-bb83-a414c0a1d7bf" />
+- "Enforce supply chain security for this project"
+- "Audit this repository for supply chain risks"
+- "Generate a supply chain security baseline report"
 
-pr can be found here:
+**Secrets Detection:**
 
-https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/31
+- "Scan this repository for exposed secrets"
+- "Check configuration files for hardcoded credentials"
+- "Review this workflow for secrets handling issues"
 
-#### Immediate Next Steps
+**Dependency Security:**
 
-rotate secret:
+- "Analyze package.json for vulnerable dependencies"
+- "Check if dependencies are properly pinned"
+- "Review this requirements.txt for security issues"
+- "List vulnerable .NET packages in this project"
 
-<img  alt="image" src="https://github.com/user-attachments/assets/d19161d0-0ba0-4c75-b516-be36810d9305" />
+**Repository Governance:**
 
+- "Audit branch protection rules for this repository"
+- "Generate a CODEOWNERS file for security-sensitive paths"
+- "Check if required status checks are configured"
 
+**SBOM and Provenance:**
+
+- "Help me set up SBOM generation in CI"
+- "What SLSA level does this release process achieve?"
+- "Add artifact attestation to this release workflow"
+
+#### Example: Enforcing Supply Chain Security
+
+When asked to "enforce supply chain for this project," the Supply Chain Security Agent performs a comprehensive audit and generates actionable remediation steps.
+
+The screenshot below shows the agent being invoked to enforce supply chain security across the repository:
+
+![Supply Chain Security Agent being invoked with the prompt to enforce supply chain security for the project](https://github.com/user-attachments/assets/00f5e3f5-c654-4943-9e5c-d92035dcc6cb)
+
+The agent analyzes the repository and identifies security gaps, producing findings organized by severity:
+
+![Supply Chain Security Agent analyzing the repository and producing categorized security findings](https://github.com/user-attachments/assets/c4992f6a-455d-4c5a-b6db-4d4ae287a7fd)
+
+As part of the analysis, the agent identifies vulnerable .NET packages requiring updates:
+
+![Agent listing vulnerable .NET packages with version information and CVE references](https://github.com/user-attachments/assets/280e9fcb-25dd-467e-a168-e64db707f13f)
+
+The agent generates a prioritized TODO list with engineering backlog items:
+
+![Prioritized TODO list showing immediate actions, short-term, and medium-term security improvements](https://github.com/user-attachments/assets/65ec912f-0dc8-4311-9e3b-0bbf490f4be1)
+
+After generating the `SUPPLY-CHAIN-SECURITY-REPORT.md`, the agent creates a pull request with all recommended changes:
+
+![Pull request created by the Supply Chain Security Agent with security hardening changes](https://github.com/user-attachments/assets/c959438a-a73e-4ceb-bb83-a414c0a1d7bf)
+
+The complete pull request with supply chain hardening changes can be found at [PR #31](https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/31).
+
+#### Immediate Actions After Audit
+
+When secrets are detected, the agent provides specific rotation guidance:
+
+![Secret rotation guidance showing immediate containment steps and credential rotation instructions](https://github.com/user-attachments/assets/d19161d0-0ba0-4c75-b516-be36810d9305)
+
+**Secret Exposure Response Plan:**
+
+1. **Rotate the credential** within 1 hour, generate new secret, update all consumers
+2. **Revoke the old credential** immediately to invalidate
+3. **Audit access logs** to check for unauthorized usage
+4. **Remove from history** using git-filter-repo or BFG Repo-Cleaner
+
+#### Output Artifacts
+
+The Supply Chain Security Agent produces:
+
+1. **Supply Chain Security Report** - Executive summary with findings by category (Secrets, Dependencies, Governance, Provenance)
+2. **PR-Ready Changes** - Dependabot configuration, CODEOWNERS, SECURITY.md, dependency policy updates
+3. **Engineering Backlog** - Prioritized sprint items (Immediate/Short-term/Medium-term)
+
+#### Secrets Detection Patterns
+
+| Pattern Type | Examples | Severity |
+| ------------ | -------- | -------- |
+| API Keys | `AKIA...`, `sk-...`, `ghp_...`, `npm_...` | CRITICAL |
+| Private Keys | `-----BEGIN RSA PRIVATE KEY-----` | CRITICAL |
+| Connection Strings | `Server=...;Password=...` | CRITICAL |
+| Tokens | `Bearer ...`, `Basic ...` (base64 creds) | HIGH |
+| Passwords in Config | `password=`, `secret=`, `key=` | HIGH |
+| Cloud Credentials | AWS, Azure, GCP credential patterns | CRITICAL |
+
+#### SLSA Framework Alignment
+
+| SLSA Level | Requirements | Implementation |
+| ---------- | ------------ | -------------- |
+| Level 1 | Build process documented | README + build scripts |
+| Level 2 | Signed provenance, hosted build | GitHub Actions + attestations |
+| Level 3 | Hardened builds, isolated | Reusable workflows, OIDC |
+| Level 4 | Hermetic, reproducible | Bazel/Nix + pinned deps |
+
+#### Supply Chain Reference Standards
+
+- [SLSA Framework](https://slsa.dev/)
+- [OpenSSF Scorecard](https://securityscorecards.dev/)
+- [OWASP Dependency-Check](https://owasp.org/www-project-dependency-check/)
+- [CycloneDX SBOM Standard](https://cyclonedx.org/)
+- [Sigstore](https://www.sigstore.dev/)
+- [GitHub Security Best Practices](https://docs.github.com/en/code-security)
+
+---
 
 ## Getting Started
 
