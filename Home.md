@@ -242,7 +242,20 @@ yieleded PR https://github.com/devopsabcs-engineering/gh-advsec-devsecops/pull/2
 
 did changes like: 
 
-secure the main.bicep file
+<img  alt="image" src="https://github.com/user-attachments/assets/735a31f5-cf3a-4cb8-b9aa-477ea66917a8" />
+
+### Supply Chain Security Agent
+
+use prompt
+
+"enforce supply chain for this project"
+
+<img alt="image" src="https://github.com/user-attachments/assets/00f5e3f5-c654-4943-9e5c-d92035dcc6cb" />
+
+got:
+
+
+
 
 ## Getting Started
 
